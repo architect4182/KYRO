@@ -1,0 +1,16 @@
+[
+  {
+    "id": "notif-1",
+    "title": "Salary Credited",
+    "message": "+₹45,000.00 received in your INR Wallet.",
+    "timestamp": "Yesterday",
+    "read": false
+  },
+  {
+    "id": "notif-2",
+    "title": "Monthly Report Ready",
+    "message": "Your balance is up +12.8% this month.",
+    "timestamp": "2 days ago",
+    "read": false
+  }
+]

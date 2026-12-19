@@ -1,0 +1,61 @@
+{
+  "month": "December",
+  "budgetLimit": 45000,
+  "totalSpent": 28450,
+  "categories": [
+    {
+      "id": "cat-shopping",
+      "name": "Shopping",
+      "amount": 11700,
+      "percentOfBudget": 26,
+      "colorKey": "midnight-navy"
+    },
+    {
+      "id": "cat-food",
+      "name": "Food",
+      "amount": 7200,
+      "percentOfBudget": 16,
+      "colorKey": "light-secondary"
+    },
+    {
+      "id": "cat-transport",
+      "name": "Transport",
+      "amount": 4950,
+      "percentOfBudget": 11,
+      "colorKey": "soft-lavender"
+    },
+    {
+      "id": "cat-bills",
+      "name": "Bills",
+      "amount": 4600,
+      "percentOfBudget": 10,
+      "colorKey": "light-outline"
+    }
+  ],
+  "weeklyTrend": [
+    {
+      "id": "w1",
+      "label": "W1",
+      "range": "Dec 1–7",
+      "amount": 6200
+    },
+    {
+      "id": "w2",
+      "label": "W2",
+      "range": "Dec 8–14",
+      "amount": 7850
+    },
+    {
+      "id": "w3",
+      "label": "W3",
+      "range": "Dec 15–21",
+      "amount": 8900
+    },
+    {
+      "id": "w4",
+      "label": "W4",
+      "range": "Dec 22–28",
+      "amount": 5500
+    }
+  ]
+}
