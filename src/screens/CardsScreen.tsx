@@ -115,7 +115,6 @@ export function CardsScreen() {
           >
             <VirtualCardFace
               card={card}
-              showBrandBadge={false}
               borderRadius={16}
               previewOnly
             />

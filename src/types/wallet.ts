@@ -44,7 +44,6 @@ export interface UserProfile {
   email: string;
   tier: string;
   upiId: string;
-  walletLabel: string;
   greeting: string;
   linkedBank: string;
   primaryBankLabel: string;
@@ -108,7 +107,6 @@ export interface SpendingCategory {
   id: string;
   name: string;
   amount: number;
-  percentOfBudget: number;
   colorKey: SpendingColorKey;
 }
 

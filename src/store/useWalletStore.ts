@@ -32,8 +32,6 @@ interface WalletState {
   notifications: WalletNotification[];
   activeModal: ActionModalType | null;
   newCardModalVisible: boolean;
-  internationalEnabled: boolean;
-  tapToPayEnabled: boolean;
   preferences: ProfilePreferences;
 
   toggleBalanceVisibility: () => void;
@@ -51,8 +49,6 @@ interface WalletState {
   sendMoney: (recipient: string, amount: number) => void;
   addMoney: (amount: number) => void;
   markNotificationsRead: () => void;
-  toggleInternational: () => void;
-  toggleTapToPay: () => void;
   togglePreference: (key: ProfilePreferenceKey) => void;
   toggleTheme: () => void;
 }
@@ -75,8 +71,6 @@ export const useWalletStore = create<WalletState>((set) => ({
   notifications: initialNotifications,
   activeModal: null,
   newCardModalVisible: false,
-  internationalEnabled: true,
-  tapToPayEnabled: true,
   preferences: {
     biometrics: true,
     spendAlerts: true,
@@ -241,12 +235,6 @@ export const useWalletStore = create<WalletState>((set) => ({
       notifications: state.notifications.map((n) => ({ ...n, read: true })),
       activeModal: null,
     })),
-
-  toggleInternational: () =>
-    set((state) => ({ internationalEnabled: !state.internationalEnabled })),
-
-  toggleTapToPay: () =>
-    set((state) => ({ tapToPayEnabled: !state.tapToPayEnabled })),
 
   togglePreference: (key) =>
     set((state) => ({

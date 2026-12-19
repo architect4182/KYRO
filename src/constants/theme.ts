@@ -20,7 +20,6 @@ export const COLORS = {
 
   lightPrimary: "#0B1120",
   lightOnPrimary: "#FFFFFF",
-  lightPrimaryContainer: "#151B2B",
   lightSecondary: "#625595",
   lightSecondaryContainer: "#E7DEFF",
   lightSurface: "#F6F7FB",
@@ -57,12 +56,9 @@ export interface SemanticPalette {
   bgGradient: [string, string, string];
   surface: string;
   glassBg: string;
-  glassStrongBg: string;
   glassBorder: string;
   headerBg: string;
   headerBorder: string;
-  dockBg: string;
-  dockBorder: string;
   modalBg: string;
   modalBackdrop: string;
   rowHover: string;
@@ -102,12 +98,9 @@ export const LIGHT_PALETTE: SemanticPalette = {
   bgGradient: ["rgba(237, 233, 254, 0.72)", "#F6F7FB", "#EFF2F9"],
   surface: "#F6F7FB",
   glassBg: "rgba(255, 255, 255, 0.85)",
-  glassStrongBg: "rgba(255, 255, 255, 0.94)",
   glassBorder: "rgba(203, 213, 225, 0.48)",
   headerBg: "rgba(246, 247, 251, 0.88)",
   headerBorder: "rgba(203, 213, 225, 0.38)",
-  dockBg: "rgba(255, 255, 255, 0.88)",
-  dockBorder: "rgba(255, 255, 255, 0.92)",
   modalBg: "rgba(255, 255, 255, 0.96)",
   modalBackdrop: "rgba(11, 17, 32, 0.52)",
   rowHover: "#EFF2F9",
@@ -147,12 +140,9 @@ export const DARK_PALETTE: SemanticPalette = {
   bgGradient: ["#000000", "#000000", "#000000"],
   surface: "#000000",
   glassBg: "rgba(15, 15, 18, 0.86)",
-  glassStrongBg: "rgba(24, 24, 27, 0.94)",
   glassBorder: "rgba(39, 39, 42, 0.88)",
   headerBg: "rgba(0, 0, 0, 0.82)",
   headerBorder: "rgba(39, 39, 42, 0.65)",
-  dockBg: "rgba(15, 15, 18, 0.88)",
-  dockBorder: "rgba(39, 39, 42, 0.82)",
   modalBg: "rgba(15, 15, 18, 0.97)",
   modalBackdrop: "rgba(0, 0, 0, 0.72)",
   rowHover: "#18181B",
@@ -197,16 +187,6 @@ export const FONTS = {
 } as const;
 
 export const CARD_ASPECT_RATIO = 1.586;
-
-export const SPACING = {
-  xs: 4,
-  sm: 8,
-  md: 12,
-  lg: 16,
-  xl: 20,
-  section: 24,
-  pageMargin: 16,
-} as const;
 
 export const SHADOWS = {
   card: {

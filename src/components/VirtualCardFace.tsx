@@ -14,7 +14,6 @@ const CARD_BACKGROUNDS = {
 
 interface VirtualCardFaceProps {
   card: VirtualCard;
-  showBrandBadge?: boolean;
   borderRadius?: number;
   previewOnly?: boolean;
   showKindInTier?: boolean;
@@ -58,35 +57,8 @@ function EmvChip() {
   );
 }
 
-function BrandBadge({ brand, dark = false }: { brand: string; dark?: boolean }) {
-  return (
-    <View
-      style={{
-        paddingHorizontal: 8,
-        paddingVertical: 4,
-        borderRadius: 6,
-        backgroundColor: dark ? "rgba(11, 17, 32, 0.58)" : "rgba(248, 250, 252, 0.14)",
-        borderWidth: 1,
-        borderColor: "rgba(248, 250, 252, 0.2)",
-      }}
-    >
-      <Text
-        style={{
-          fontFamily: FONTS.headlineBold,
-          fontSize: 11,
-          letterSpacing: 1.8,
-          color: COLORS.onMidnight,
-        }}
-      >
-        {brand}
-      </Text>
-    </View>
-  );
-}
-
 export function VirtualCardFace({
   card,
-  showBrandBadge = false,
   borderRadius = 24,
   previewOnly = false,
   showKindInTier = false,
@@ -129,11 +101,7 @@ export function VirtualCardFace({
 
         <View style={styles.cardInner}>
           {/* Top Row */}
-          <View
-            className="flex-row items-start"
-            style={{ justifyContent: showBrandBadge ? "space-between" : "flex-end" }}
-          >
-            {showBrandBadge ? <BrandBadge brand={card.brand} dark /> : null}
+          <View className="flex-row items-start justify-end">
             <View className="items-end">
               <Text
                 style={{
@@ -293,20 +261,17 @@ export function VirtualCardFace({
         <View style={styles.cardInner}>
           {/* Top Row */}
           <View className="flex-row items-center justify-between">
-            <View className="flex-row items-center gap-2">
-              {showBrandBadge ? <BrandBadge brand={card.brand} /> : null}
-              <Text
-                style={{
-                  fontFamily: FONTS.bodyMedium,
-                  fontSize: 11,
-                  letterSpacing: 1,
-                  color: "rgba(248, 250, 252, 0.9)",
-                  textTransform: "uppercase",
-                }}
-              >
-                {card.tier}
-              </Text>
-            </View>
+            <Text
+              style={{
+                fontFamily: FONTS.bodyMedium,
+                fontSize: 11,
+                letterSpacing: 1,
+                color: "rgba(248, 250, 252, 0.9)",
+                textTransform: "uppercase",
+              }}
+            >
+              {card.tier}
+            </Text>
             <View style={{ transform: [{ rotate: "90deg" }] }}>
               <Wifi size={18} color={COLORS.onMidnightMuted} strokeWidth={2} />
             </View>
@@ -472,22 +437,19 @@ export function VirtualCardFace({
       <View style={styles.cardInner}>
         {/* Top Row */}
         <View className="flex-row items-center justify-between">
-          <View className="flex-row items-center gap-2">
-            {showBrandBadge ? <BrandBadge brand={card.brand} /> : null}
-            <Text
-              style={{
-                fontFamily: FONTS.bodyMedium,
-                fontSize: 11,
-                letterSpacing: 1,
-                color: "rgba(248, 250, 252, 0.9)",
-                textTransform: "uppercase",
-              }}
-            >
-              {showKindInTier && card.kind === "virtual"
-                ? `${card.tier} · Virtual`
-                : card.tier}
-            </Text>
-          </View>
+          <Text
+            style={{
+              fontFamily: FONTS.bodyMedium,
+              fontSize: 11,
+              letterSpacing: 1,
+              color: "rgba(248, 250, 252, 0.9)",
+              textTransform: "uppercase",
+            }}
+          >
+            {showKindInTier && card.kind === "virtual"
+              ? `${card.tier} · Virtual`
+              : card.tier}
+          </Text>
           <View style={{ transform: [{ rotate: "90deg" }] }}>
             <Wifi size={18} color={COLORS.onMidnightMuted} strokeWidth={2} />
           </View>

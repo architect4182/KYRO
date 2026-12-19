@@ -7,28 +7,24 @@
       "id": "cat-shopping",
       "name": "Shopping",
       "amount": 11700,
-      "percentOfBudget": 26,
       "colorKey": "midnight-navy"
     },
     {
       "id": "cat-food",
       "name": "Food",
       "amount": 7200,
-      "percentOfBudget": 16,
       "colorKey": "light-secondary"
     },
     {
       "id": "cat-transport",
       "name": "Transport",
       "amount": 4950,
-      "percentOfBudget": 11,
       "colorKey": "soft-lavender"
     },
     {
       "id": "cat-bills",
       "name": "Bills",
       "amount": 4600,
-      "percentOfBudget": 10,
       "colorKey": "light-outline"
     }
   ],

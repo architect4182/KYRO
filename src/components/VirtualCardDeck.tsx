@@ -251,7 +251,7 @@ function DeckCardItem({
         accessibilityRole={isFront ? undefined : "button"}
         accessibilityLabel={isFront ? undefined : `Bring ${card.network} card to front`}
       >
-        <VirtualCardFace card={card} showBrandBadge={false} />
+        <VirtualCardFace card={card} />
         <FrozenOverlay visible={isFront && card.frozen} />
       </Pressable>
     </Animated.View>
@@ -321,7 +321,7 @@ function IncomingPrevCard({
         animatedStyle,
       ]}
     >
-      <VirtualCardFace card={card} showBrandBadge={false} />
+      <VirtualCardFace card={card} />
       <FrozenOverlay visible={card.frozen} />
     </Animated.View>
   );

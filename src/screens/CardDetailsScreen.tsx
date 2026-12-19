@@ -240,7 +240,6 @@ export function CardDetailsScreen({ route, navigation }: CardDetailsScreenProps)
           <View style={SHADOWS.card}>
             <VirtualCardFace
               card={card}
-              showBrandBadge={false}
               borderRadius={24}
               showKindInTier
             />
