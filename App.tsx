@@ -18,6 +18,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { LaunchScreen } from "./src/components";
+import { WebPhonePreview } from "./src/components/WebPhonePreview";
 import { COLORS } from "./src/constants/theme";
 import { RootNavigator } from "./src/navigation/RootNavigator";
 import { useWalletStore } from "./src/store/useWalletStore";
@@ -49,14 +50,16 @@ export default function App() {
   }
 
   return (
-    <GestureHandlerRootView
-      style={{ flex: 1, backgroundColor: isDark ? COLORS.darkSurface : COLORS.lightSurface }}
-    >
-      <SafeAreaProvider>
-        <StatusBar style={showLaunch || isDark ? "light" : "dark"} />
-        <RootNavigator />
-        {showLaunch ? <LaunchScreen onFinish={handleLaunchFinish} /> : null}
-      </SafeAreaProvider>
-    </GestureHandlerRootView>
+    <WebPhonePreview>
+      <GestureHandlerRootView
+        style={{ flex: 1, backgroundColor: isDark ? COLORS.darkSurface : COLORS.lightSurface }}
+      >
+        <SafeAreaProvider>
+          <StatusBar style={showLaunch || isDark ? "light" : "dark"} />
+          <RootNavigator />
+          {showLaunch ? <LaunchScreen onFinish={handleLaunchFinish} /> : null}
+        </SafeAreaProvider>
+      </GestureHandlerRootView>
+    </WebPhonePreview>
   );
 }
