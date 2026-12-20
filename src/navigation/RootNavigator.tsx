@@ -1,8 +1,15 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { NavigationContainer } from "@react-navigation/native";
+import {
+  DarkTheme,
+  DefaultTheme,
+  NavigationContainer,
+} from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { useMemo } from "react";
+import { Easing } from "react-native";
 
 import { ActionModal, FloatingTabBar, NewCardModal } from "../components";
+import { COLORS } from "../constants/theme";
 import { ActivityScreen } from "../screens/ActivityScreen";
 import { CardDetailsScreen } from "../screens/CardDetailsScreen";
 import { CardsScreen } from "../screens/CardsScreen";
@@ -15,8 +22,19 @@ const Tab = createBottomTabNavigator<RootTabParamList>();
 const CardsStack = createNativeStackNavigator<CardsStackParamList>();
 
 function CardsNavigator() {
+  const theme = useWalletStore((s) => s.theme);
+  const surfaceColor =
+    theme === "dark" ? COLORS.darkSurface : COLORS.lightSurface;
+
   return (
-    <CardsStack.Navigator screenOptions={{ headerShown: false }}>
+    <CardsStack.Navigator
+      screenOptions={{
+        headerShown: false,
+        animation: "ios_from_right",
+        gestureEnabled: true,
+        contentStyle: { backgroundColor: surfaceColor },
+      }}
+    >
       <CardsStack.Screen name="CardsList" component={CardsScreen} />
       <CardsStack.Screen name="CardDetails" component={CardDetailsScreen} />
     </CardsStack.Navigator>
@@ -24,6 +42,10 @@ function CardsNavigator() {
 }
 
 export function RootNavigator() {
+  const theme = useWalletStore((s) => s.theme);
+  const isDark = theme === "dark";
+  const surfaceColor = isDark ? COLORS.darkSurface : COLORS.lightSurface;
+
   const activeModal = useWalletStore((s) => s.activeModal);
   const newCardModalVisible = useWalletStore((s) => s.newCardModalVisible);
   const user = useWalletStore((s) => s.user);
@@ -35,11 +57,34 @@ export function RootNavigator() {
   const addMoney = useWalletStore((s) => s.addMoney);
   const markNotificationsRead = useWalletStore((s) => s.markNotificationsRead);
 
+  const navTheme = useMemo(
+    () => ({
+      ...(isDark ? DarkTheme : DefaultTheme),
+      colors: {
+        ...(isDark ? DarkTheme.colors : DefaultTheme.colors),
+        background: surfaceColor,
+        card: surfaceColor,
+      },
+    }),
+    [isDark, surfaceColor],
+  );
+
   return (
-    <NavigationContainer>
+    <NavigationContainer theme={navTheme}>
       <Tab.Navigator
         tabBar={(props) => <FloatingTabBar {...props} />}
-        screenOptions={{ headerShown: false }}
+        screenOptions={{
+          headerShown: false,
+          animation: "shift",
+          transitionSpec: {
+            animation: "timing",
+            config: {
+              duration: 220,
+              easing: Easing.out(Easing.cubic),
+            },
+          },
+          sceneStyle: { backgroundColor: surfaceColor },
+        }}
       >
         <Tab.Screen name="Home" component={HomeScreen} />
         <Tab.Screen name="Cards" component={CardsNavigator} />
